@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>给老大的日报(误)</title>
+    <style>
+        /* --- 运营活力风格 --- */
+        :root {
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --primary-color: #FF5722; /* 运营橙，代表活力与热点 */
+            --secondary-color: #2196F3; /* 数据蓝 */
+            --text-main: #333;
+            --text-sub: #666;
+            --mcd-red: #C40233; /* 麦当劳红 */
+            --mcd-yellow: #FFC300; /* 麦当劳黄 */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* 顶部类似工单/日报的标签条 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .badge {
+            background: #e3f2fd;
+            color: var(--secondary-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .date {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 1.6rem;
+            margin: 10px 0;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+        }
+
+        /* 正文 */
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: bold;
+            background: rgba(255, 87, 34, 0.1);
+            padding: 0 4px;
+            border-radius: 2px;
+        }
+
+        /* 运营梗 金句框 */
+        .meme-box {
+            background: #fff8e1; /* 淡黄 */
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #5d4037;
+        }
+
+        /* 刮刮乐区域 */
+        .surprise-wrapper {
+            margin-top: 40px;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .surprise-title {
+            color: var(--mcd-red); /* 麦当劳红 */
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .canvas-container {
+            width: 280px;
+            height: 150px;
+            margin: 20px auto;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            /* 防止移动端拖拽 */
+            touch-action: none; 
+        }
+
+        /* 奖品层 */
+        .prize-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .code-box {
+            font-family: monospace;
+            background: var(--mcd-red); /* 麦当劳红 */
+            color: var(--mcd-yellow); /* 麦当劳黄 */
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        /* 覆盖层 */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* 适配 */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.4rem; }
+            .canvas-container { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="status-bar">
+            <span class="badge">优先级：P0 (最高)</span>
+            <span class="date">From: 黄懿</span>
+        </div>
+
+        <h1>To: [凯月]</h1>
+        <div class="subtitle">这是一份无需复盘、没有转化率压力的真心话</div>
+
+        <div class="content">
+            <p>Hello 老大，</p>
+            <p>在这段被大促追着跑的日子里，感谢您不仅是我的Leader，更是我的<span class="highlight">定海神针</span>。</p>
+            <p>感谢您在我汇报出岔子时没有把键盘拍我脸上，在我大促执行不太完美时帮我兜底，更感谢您教会了我运营人的核心素养：</p>
+            
+     
+
+            <p>跟您混的这段时间，我的逻辑思维和抗压能力确实 <span class="highlight">ROI 爆表</span>。</p>
+            <p>运营往往要用户制造惊喜，今天我想把这个运营套路用在您身上。</p>
+            <p>下面是给您的专属福利 👇</p>
+        </div>
+
+        <div class="surprise-wrapper">
+            <div class="surprise-title">🍔 麦门回血补给站</div>
+            <p style="font-size: 0.85rem; color: #888; margin-bottom: 15px;">刮开涂层领取</p>
+
+            <div class="canvas-container">
+                <div class="prize-layer">
+                    <div style="font-size: 24px; color: var(--mcd-yellow);">🍟 + 🥤</div>
+                    <div style="font-weight: bold; color: #333; font-size: 0.9rem;">麦当劳 · 快乐套餐兑换码</div>
+                    <div class="code-box">U7HEAXQX262K2492</div>
+                    <div style="font-size: 0.7rem; color: #999;">无门槛兑换 · 0套路 · 麦当劳APP里输入兑换</div>
+                </div>
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>By: 您忠实的运营小跟班 [黄懿]</p>
+            <p>期待下个 Q 我们一起起飞 🚀</p>
+        </div>
+    </div>
+
+    <script>
+        // 刮刮乐逻辑 (与上个版本相同，保证功能)
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.querySelector('.canvas-container');
+        let isDrawing = false;
+
+        function init() {
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+
+            ctx.fillStyle = '#cfd8dc'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillStyle = '#546e7a';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('用力刮开 · 看看运气', canvas.width / 2, canvas.height / 2);
+
+            ctx.globalCompositeOperation = 'destination-out';
+        }
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            if(e.cancelable) e.preventDefault();
+
+            const rect = canvas.getBoundingClientRect();
+            let x, y;
+
+            if (e.type.includes('touch')) {
+                x = e.touches[0].clientX - rect.left;
+                y = e.touches[0].clientY - rect.top;
+            } else {
+                x = e.clientX - rect.left;
+                y = e.clientY - rect.top;
+            }
+
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 鼠标事件
+        canvas.addEventListener('mousedown', () => isDrawing = true);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+        canvas.addEventListener('mousemove', scratch);
+
+        // 触摸事件
+        canvas.addEventListener('touchstart', (e) => {
+            isDrawing = true;
+            scratch(e);
+        }, {passive: false});
+        canvas.addEventListener('touchend', () => isDrawing = false);
+        canvas.addEventListener('touchmove', scratch, {passive: false});
+
+        // 初始化
+        window.onload = init;
+    </script>
+</body>
+</html>
